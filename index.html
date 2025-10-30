@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Innovación y Transferencia Tecnológica</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-green: #1a4d3f;
+            --teal: #2dd4bf;
+            --light-bg: #f0fdf4;
+            --white: #ffffff;
+            --text-dark: #1f2937;
+            --text-gray: #6b7280;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--text-dark);
+            background: var(--white);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .nav-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--dark-green);
+            padding: 1rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .week-selector {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .week-btn {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            color: var(--white);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .week-btn:hover,
+        .week-btn.active {
+            background: var(--teal);
+            border-color: var(--teal);
+            color: var(--dark-green);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            margin-top: 80px;
+            background: var(--dark-green);
+            color: var(--white);
+            padding: 100px 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--teal);
+            color: var(--dark-green);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(45, 212, 191, 0.3);
+        }
+
+        .hero-visual {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .visual-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            transition: transform 0.3s ease;
+        }
+
+        .visual-card:hover {
+            transform: scale(1.05);
+        }
+
+        /* Content Section */
+        .content-section {
+            display: none;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 80px 3rem;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--dark-green);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Team Info */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .team-card {
+            background: var(--white);
+            border: 2px solid var(--light-bg);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover {
+            border-color: var(--teal);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .team-card h3 {
+            color: var(--dark-green);
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .team-card ul {
+            list-style: none;
+        }
+
+        .team-card li {
+            padding: 12px 0;
+            color: var(--text-gray);
+            border-bottom: 1px solid var(--light-bg);
+        }
+
+        .team-card li:last-child {
+            border-bottom: none;
+        }
+
+        /* Problem Description */
+        .problem-box {
+            background: linear-gradient(135deg, var(--light-bg) 0%, var(--white) 100%);
+            border-left: 5px solid var(--teal);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            font-size: 1.05rem;
+            line-height: 1.9;
+        }
+
+        /* Pricing Cards Style for Ideas */
+        .ideas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .idea-card {
+            background: var(--white);
+            border: 2px solid var(--light-bg);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .idea-card:hover {
+            border-color: var(--teal);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .idea-number {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--dark-green);
+            color: var(--white);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .idea-card p {
+            margin-top: 20px;
+            color: var(--text-gray);
+            line-height: 1.6;
+            min-height: 80px;
+        }
+
+        /* Selected Idea Highlight */
+        .selected-box {
+            background: var(--dark-green);
+            color: var(--white);
+            padding: 50px;
+            border-radius: 20px;
+            margin: 60px 0;
+        }
+
+        .selected-box h3 {
+            color: var(--teal);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .selected-box p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        /* Specs Table Modern */
+        .specs-container {
+            margin: 60px 0;
+        }
+
+        .spec-item {
+            background: var(--white);
+            border: 2px solid var(--light-bg);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .spec-item:hover {
+            border-color: var(--teal);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .spec-item h4 {
+            color: var(--dark-green);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .spec-number {
+            background: var(--teal);
+            color: var(--dark-green);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .spec-item ul {
+            margin-left: 20px;
+            color: var(--text-gray);
+        }
+
+        .spec-item li {
+            margin: 12px 0;
+            line-height: 1.8;
+        }
+
+        /* Innovation Box */
+        .innovation-box {
+            background: linear-gradient(135deg, var(--teal) 0%, #14b8a6 100%);
+            color: var(--dark-green);
+            padding: 60px;
+            border-radius: 20px;
+            margin: 60px 0;
+            box-shadow: 0 20px 60px rgba(45, 212, 191, 0.3);
+        }
+
+        .innovation-box h3 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        .innovation-box p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-green);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 80px;
+        }
+
+        footer p {
+            margin: 5px 0;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 968px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-menu {
+                padding: 1rem;
+            }
+
+            .week-selector {
+                display: none;
+            }
+
+            .ideas-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-menu">
+        <div class="logo">POSTUREVIBE</div>
+        <div class="week-selector">
+            <a href="index.html" class="week-btn active" data-week="1">S1</a>
+            <a href="semana3.html" class="week-btn" data-week="3">S3</a>
+            <a href="semana6.html" class="week-btn" data-week="6">S6</a>
+            <a href="semana8.html" class="week-btn" data-week="8">S8</a>
+            <a href="semana9.html" class="week-btn" data-week="9">S9</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Robot Recolector de Residuos Orgánicos</h1>
+                <p>Solución innovadora para el compostaje en espacios reducidos. Tecnología inteligente que facilita el cuidado del medio ambiente desde tu hogar.</p>
+              
+            </div>
+            <div class="hero-visual">
+                <img src="dog1.png" alt="Robot Recolector" style="width: 100%; height: auto; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.15);">
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Sections -->
+    <div class="content-section week-1 active" id="proyecto">
+        <div class="section-header">
+            <h2>Reto 2: Compostaje Inteligente</h2>
+            <p>Desarrollo de una solución tecnológica para incentivar la compostación de residuos orgánicos en espacios reducidos</p>
+        </div>
+
+        <!-- Team Info -->
+        <div class="team-grid">
+            <div class="team-card">
+                <h3>👥 Integrantes</h3>
+                <ul>
+                    <li>Matias Rafael, Cohaila Ttito</li>
+                    <li>Ninahuaman Yuto, Anderson</li>
+                    <li>Santos Zuasnabar, Paulo Nicolas</li>
+                    <li>Quispe Quezada Imer Abel</li>
+                </ul>
+            </div>
+            <div class="team-card">
+                <h3>👩‍🏫 Docente</h3>
+                <ul>
+                    <li>Evelyn Andrea Cuadrado Guerrero</li>
+                </ul>
+            </div>
+            <div class="team-card">
+                <h3>📅 Periodo Académico</h3>
+                <ul>
+                    <li>Lima - 2025-2</li>
+                    <li>Departamento de Tecnología Digital</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Problem Description -->
+        <div class="section-header" style="margin-top: 80px;">
+            <h2>El Problema</h2>
+        </div>
+        <div class="problem-box">
+            <p>
+                En los entornos urbanos, una gran cantidad de los desechos generados corresponden a residuos orgánicos, 
+                los cuales suelen terminar mezclados con la basura común y enviados a rellenos sanitarios. Esta práctica 
+                incrementa la contaminación ambiental, produce emisiones de gases de efecto invernadero como el metano y 
+                desaprovecha un recurso valioso que podría convertirse en abono natural.
+            </p>
+            <p style="margin-top: 20px;">
+                Este problema se intensifica en espacios reducidos, como departamentos o viviendas sin jardines, 
+                donde las personas no cuentan con áreas amplias para compostar ni con información suficiente sobre cómo hacerlo 
+                de manera adecuada y sin generar malos olores o plagas.
+            </p>
+        </div>
+
+        
+
+        <!-- Selected Idea -->
+        <div class="selected-box">
+            <h3>✅ Idea Seleccionada: Robot Recolector Inteligente</h3>
+            <p>
+                Nuestra propuesta de crear un robot encargado de recolectar residuos orgánicos surge como una solución 
+                frente a la problemática del manejo inadecuado de desechos en espacios reducidos. Muchas familias, 
+                especialmente en zonas urbanas y departamentos, no cuentan con el tiempo, la información o el espacio 
+                suficiente para compostar sus propios residuos.
+            </p>
+            <p>
+                El robot recolector facilitará el proceso al encargarse de identificar, separar y almacenar los residuos 
+                orgánicos de manera automática y eficiente, reduciendo la carga de responsabilidad en las personas y 
+                garantizando que los residuos sean procesados correctamente.
+            </p>
+        </div>
+
+        <!-- Specifications -->
+        <div class="section-header" style="margin-top: 80px;">
+            <h2>Especificaciones Técnicas</h2>
+        </div>
+        <div class="specs-container">
+            <div class="spec-item">
+                <h4><span class="spec-number">1</span> Diseño Físico</h4>
+                <ul>
+                    <li><strong>Forma:</strong> Inspirado en un perro salchicha (diseño amigable y cercano)</li>
+                    <li><strong>Materiales:</strong> Plásticos reciclados de alta resistencia, acero inoxidable</li>
+                    <li><strong>Dimensiones:</strong> 60cm x 35cm x 20cm</li>
+                    <li><strong>Peso:</strong> 6 - 8 kg</li>
+                    <li><strong>Cola antena:</strong> Indicador luminoso de estado (verde=activo, rojo=lleno, azul=espera)</li>
+                </ul>
+            </div>
+
+            <div class="spec-item">
+                <h4><span class="spec-number">2</span> Componentes Principales</h4>
+                <ul>
+                    <li><strong>Cabeza sensorial:</strong> Cámara y sensores de visión artificial para reconocer residuos</li>
+                    <li><strong>Cuerpo recolector:</strong> Compartimento hermético de 3L con sistema de compactación</li>
+                    <li><strong>Filtro de carbón:</strong> Neutralización de olores</li>
+                    <li><strong>Patas motorizadas:</strong> Movilidad en 4 direcciones con ruedas ocultas</li>
+                </ul>
+            </div>
+
+            <div class="spec-item">
+                <h4><span class="spec-number">3</span> Sensores Avanzados</h4>
+                <ul>
+                    <li>Sensores de proximidad para evitar choques</li>
+                    <li>Sensor de peso para detectar nivel de llenado</li>
+                    <li>Sistema de identificación mediante visión artificial</li>
+                    <li>Sensor de temperatura interna</li>
+                </ul>
+            </div>
+
+            <div class="spec-item">
+                <h4><span class="spec-number">4</span> Energía y Autonomía</h4>
+                <ul>
+                    <li>Batería de litio recargable (6-8 horas de autonomía)</li>
+                    <li>Estación de carga automática</li>
+                    <li>Consumo: 30W en operación</li>
+                </ul>
+            </div>
+
+            <div class="spec-item">
+                <h4><span class="spec-number">5</span> Conectividad</h4>
+                <ul>
+                    <li>Aplicación móvil Android/iOS</li>
+                    <li>Conexión WiFi/Bluetooth</li>
+                    <li>IA integrada con aprendizaje automático</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Innovation -->
+        <div class="innovation-box">
+            <h3>🚀 ¿Por Qué es una Innovación?</h3>
+            <p>
+                El Robot Recolector de Residuos Orgánicos es una innovación porque responde de manera integral a un 
+                problema real en entornos urbanos: la dificultad de compostar en espacios reducidos como departamentos. 
+                Su carácter innovador no está solo en el uso de tecnología, sino en la forma en que combina distintas 
+                soluciones en un solo sistema.
+            </p>
+            <p>
+                <strong>Automatiza una tarea difícil:</strong> Identifica, separa y almacena residuos orgánicos sin necesidad 
+                de conocimiento previo, eliminando las principales barreras del compostaje en hogares.
+            </p>
+            <p>
+                <strong>Diseñado para espacios pequeños:</strong> Su tamaño compacto, movilidad autónoma y sistema hermético 
+                con filtros hacen posible su funcionamiento en departamentos sin generar incomodidades.
+            </p>
+            <p>
+                <strong>Diseño emocionalmente atractivo:</strong> Inspirado en un perro salchicha con antena luminosa, 
+                crea conexión emocional con los usuarios y promueve la conciencia ambiental.
+            </p>
+        </div>
+    </div>
+
+    <!-- Additional Week Sections -->
+    <div class="content-section week-2">
+        <div class="section-header">
+            <h2>Semana 2: Desarrollo del Prototipo</h2>
+            <p>Contenido en desarrollo...</p>
+        </div>
+    </div>
+
+    <div class="content-section week-3">
+        <div class="section-header">
+            <h2>Semana 3: Avances Técnicos</h2>
+            <p>Contenido en desarrollo...</p>
+        </div>
+    </div>
+
+    <div class="content-section week-4">
+        <div class="section-header">
+            <h2>Semana 4: Implementación</h2>
+            <p>Contenido en desarrollo...</p>
+        </div>
+    </div>
+
+    <div class="content-section week-5">
+        <div class="section-header">
+            <h2>Semana 5: Pruebas del Sistema</h2>
+            <p>Contenido en desarrollo...</p>
+        </div>
+    </div>
+
+    <div class="content-section week-6">
+        <div class="section-header">
+            <h2>Semana 6: Validación</h2>
+            <p>Contenido en desarrollo...</p>
+        </div>
+    </div>
+
+    <div class="content-section week-7">
+        <div class="section-header">
+            <h2>Semana 7: Optimización</h2>
+            <p>Contenido en desarrollo...</p>
+        </div>
+    </div>
+
+    <div class="content-section week-8">
+        <div class="section-header">
+            <h2>Semana 8: Refinamiento</h2>
+            <p>Contenido en desarrollo...</p>
+        </div>
+    </div>
+
+    <div class="content-section week-9">
+        <div class="section-header">
+            <h2>Semana 9: Documentación Final</h2>
+            <p>Contenido en desarrollo...</p>
+        </div>
+    </div>
+
+    <div class="content-section week-10">
+        <div class="section-header">
+            <h2>Semana 10: Presentación Final</h2>
+            <p>Contenido en desarrollo...</p>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>Investigación e Innovación Tecnológica</strong></p>
+        
+    </footer>
+
+    <script>
+        document.querySelectorAll('.week-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                document.querySelectorAll('.week-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.content-section').forEach(section => section.classList.remove('active'));
+                
+                button.classList.add('active');
+                const weekNumber = button.dataset.week;
+                const section = document.querySelector(`.week-${weekNumber}`);
+                if (section) {
+                    section.classList.add('active');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

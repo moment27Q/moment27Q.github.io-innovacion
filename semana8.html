@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POSTUREVIBE - Corrector de Postura Inteligente</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-green: #1a4d3f;
+            --teal: #2dd4bf;
+            --light-bg: #f0fdf4;
+            --white: #ffffff;
+            --text-dark: #1f2937;
+            --text-gray: #6b7280;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--text-dark);
+            background: var(--white);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .nav-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--dark-green);
+            padding: 1rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .week-selector {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .week-btn {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            color: var(--white);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .week-btn:hover,
+        .week-btn.active {
+            background: var(--teal);
+            border-color: var(--teal);
+            color: var(--dark-green);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            margin-top: 80px;
+            background: var(--dark-green);
+            color: var(--white);
+            padding: 100px 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--teal);
+            margin-bottom: 1rem;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--teal);
+            color: var(--dark-green);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-right: 15px;
+            margin-bottom: 15px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(45, 212, 191, 0.3);
+        }
+
+        .hero-visual {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .visual-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            transition: transform 0.3s ease;
+        }
+
+        .visual-card:hover {
+            transform: scale(1.05);
+        }
+
+        /* Content Section */
+        .content-section {
+            display: none;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 80px 3rem;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--dark-green);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Problem Solution Grid */
+        .problem-solution-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 60px 0;
+        }
+
+        .ps-card {
+            background: var(--white);
+            border: 2px solid var(--light-bg);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .ps-card:hover {
+            border-color: var(--teal);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .ps-card h3 {
+            color: var(--dark-green);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .ps-card p {
+            color: var(--text-gray);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* Video Section */
+        .video-showcase {
+            background: linear-gradient(135deg, var(--light-bg) 0%, var(--white) 100%);
+            padding: 80px 40px;
+            border-radius: 30px;
+            margin: 60px 0;
+        }
+
+        .video-showcase h3 {
+            color: var(--dark-green);
+            font-size: 2rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .video-subtitle {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .video-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 20px;
+        }
+
+        /* Process Creative Section */
+        .carousel-container {
+            margin: 60px 0;
+            position: relative;
+        }
+
+        .carousel-controls {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .carousel-btn {
+            background: var(--teal);
+            color: var(--dark-green);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            font-weight: 700;
+        }
+
+        .carousel-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(45, 212, 191, 0.4);
+        }
+
+        .card-carousel {
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 20px 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--teal) var(--light-bg);
+        }
+
+        .card-carousel::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .card-carousel::-webkit-scrollbar-track {
+            background: var(--light-bg);
+            border-radius: 10px;
+        }
+
+        .card-carousel::-webkit-scrollbar-thumb {
+            background: var(--teal);
+            border-radius: 10px;
+        }
+
+        .article-card {
+            min-width: 320px;
+            background: var(--white);
+            border: 2px solid var(--light-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .article-card:hover {
+            border-color: var(--teal);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .card-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card-title {
+            color: var(--dark-green);
+            font-size: 1.3rem;
+            margin: 20px 20px 10px;
+        }
+
+        .card-description {
+            color: var(--text-gray);
+            padding: 0 20px 20px;
+            line-height: 1.6;
+        }
+
+        .card-cta {
+            display: inline-block;
+            margin: 0 20px 20px;
+            color: var(--teal);
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .card-cta:hover {
+            color: var(--dark-green);
+        }
+        /* Fabrication Section */
+        .fabrication-layout {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 40px;
+            margin: 60px 0;
+        }
+
+        .sidebar {
+            background: var(--light-bg);
+            padding: 30px;
+            border-radius: 20px;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .sidebar h3 {
+            color: var(--dark-green);
+            margin-bottom: 20px;
+        }
+
+        .profile-card {
+            background: var(--white);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .profile-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .profile-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            overflow: hidden;
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .profile-info h4 {
+            color: var(--dark-green);
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+
+        .profile-info p {
+            color: var(--text-gray);
+            font-size: 0.85rem;
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .content-block {
+            background: var(--white);
+            border: 2px solid var(--light-bg);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        .content-block h3 {
+            color: var(--dark-green);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            color: var(--teal);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .content-block p {
+            color: var(--text-gray);
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .content-block img {
+            width: 100%;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        /* Media Carousel */
+        .media-carousel-container {
+            margin-top: 30px;
+            position: relative;
+        }
+
+        .media-carousel {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 20px 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--teal) var(--light-bg);
+        }
+
+        .media-carousel::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .media-carousel::-webkit-scrollbar-track {
+            background: var(--light-bg);
+            border-radius: 10px;
+        }
+
+        .media-carousel::-webkit-scrollbar-thumb {
+            background: var(--teal);
+            border-radius: 10px;
+        }
+
+        .media-item {
+            min-width: 300px;
+            background: var(--white);
+            border: 2px solid var(--light-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .media-item:hover {
+            border-color: var(--teal);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .media-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            margin: 0;
+        }
+
+        .media-item video {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .media-caption {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .media-caption h4 {
+            color: var(--dark-green);
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .media-caption p {
+            color: var(--text-gray);
+            font-size: 0.85rem;
+            margin: 0;
+        }
+
+        .carousel-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .carousel-nav-btn {
+            background: var(--teal);
+            color: var(--dark-green);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .carousel-nav-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(45, 212, 191, 0.4);
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .nominee-card {
+            background: var(--white);
+            border: 2px solid var(--light-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .nominee-card:hover {
+            border-color: var(--teal);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .nominee-card a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .card-image-wrapper {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .card-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .nominee-card:hover .card-image-wrapper img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .meta-date {
+            color: var(--teal);
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .meta-icons span {
+            color: var(--text-gray);
+            font-size: 0.85rem;
+        }
+
+        .nominee-card .card-title {
+            color: var(--dark-green);
+            font-size: 1.3rem;
+            margin: 0 0 10px 0;
+        }
+
+        .card-credit {
+            color: var(--text-gray);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-gray);
+            transition: color 0.3s ease;
+        }
+
+        .close-btn:hover {
+            color: var(--dark-green);
+        }
+
+        .modal-image {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .modal-content h2 {
+            color: var(--dark-green);
+            margin-bottom: 20px;
+        }
+
+        .modal-content p {
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-green);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 80px;
+        }
+
+        footer p {
+            margin: 5px 0;
+            opacity: 0.9;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-menu {
+                padding: 1rem;
+            }
+
+            .week-selector {
+                display: none;
+            }
+
+            .problem-solution-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .fabrication-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-menu">
+        <div class="logo">POSTUREVIBE</div>
+        <div class="week-selector">
+            <a href="index.html" class="week-btn">S1</a>
+            <a href="semana3.html" class="week-btn">S3</a>
+            <a href="semana6.html" class="week-btn">S6</a>
+            <a href="semana8.html" class="week-btn active">S8</a>
+            <a href="semana9.html" class="week-btn">S9</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>POSTUREVIBE</h1>
+                <p class="hero-subtitle">Corrector de Postura Inteligente</p>
+                <p>La solución inteligente y discreta que entrena tu espalda para una alineación perfecta, vibrando suavemente para recordarte enderezar tu postura.</p>
+
+            </div>
+            <div class="hero-visual">
+                <img src="capta3.png" alt="Silla Inteligente con IA" style="width: 100%; height: auto; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.15);">
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <div style="background: var(--light-bg); padding: 30px 0; position: sticky; top: 80px; z-index: 999;">
+        <div style="max-width: 1400px; margin: 0 auto; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; padding: 0 20px;">
+            <a href="#inicio" class="cta-button">Inicio</a>
+            <a href="#proceso" class="cta-button">Proceso Creativo</a>
+            <a href="#fabricacion" class="cta-button">Fabricación</a>
+            <a href="#galeria" class="cta-button">Galería</a>
+        </div>
+    </div>
+
+    <!-- Section 1: Inicio -->
+    <div class="content-section active" id="inicio">
+        <div class="section-header">
+            <h2>Una Nueva Forma de Corregir la Postura</h2>
+            <p>PostureVibe combina tecnología intuitiva con diseño ergonómico para crear hábitos saludables</p>
+        </div>
+
+        <div class="problem-solution-grid">
+            <div class="ps-card">
+                <h3>El problema: una epidemia silenciosa</h3>
+                <p>Horas frente a pantallas nos condenan a una mala postura, generando dolores crónicos que afectan nuestra salud y productividad. Los correctores pasivos son solo un parche temporal e incómodo.</p>
+            </div>
+            
+            <div class="ps-card">
+                <h3>La solución: tecnología intuitiva</h3>
+                <p>PostureVibe es un corrector de postura que no fuerza sino enseña. Su retroalimentación háptica crea un hábito saludable, reeducando tus músculos y mente para una postura correcta y natural.</p>
+            </div>
+        </div>
+
+        <!-- Video Section -->
+        <div class="video-showcase">
+            <h3>Visualizando el Impacto</h3>
+            <p class="video-subtitle">Este video podrás tener algunos consejos para mejorar tu postura.</p>
+            <div class="video-wrapper">
+                <iframe 
+                    src="https://www.youtube.com/embed/ygcmGps4V2U" 
+                    title="Consejos para mejorar tu postura" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    referrerpolicy="strict-origin-when-cross-origin" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </div>
+    <!-- Section 2: Proceso Creativo -->
+    <div class="content-section" id="proceso">
+        <div class="section-header">
+            <h2>Metodología SCAMPER</h2>
+            <p>Desliza o usa los botones para explorar cómo cada paso de la metodología SCAMPER transformó nuestra idea inicial en un producto innovador.</p>
+        </div>
+
+        <div class="carousel-container">
+            <div class="carousel-controls">
+                <button id="prevBtn" class="carousel-btn">←</button>
+                <button id="nextBtn" class="carousel-btn">→</button>
+            </div>
+
+            <div class="card-carousel" id="carousel">
+                <article class="article-card" 
+                         data-title="Sustituir Sensores" 
+                         data-image="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2670&auto=format&fit=crop"
+                         data-description="El primer paso fue sustituir los componentes rígidos y voluminosos, comunes en otros dispositivos, por sensores de flexión. Estos se integraron en una base de silicona hipoalergénica, resultando en un diseño ultraligero, cómodo e imperceptible bajo el corrector de postura.">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2670&auto=format&fit=crop');"></div>
+                    <h3 class="card-title">Sustituir Sensores</h3>
+                    <p class="card-description">Cambiamos los componentes rígidos por sensores de flexión integrados en silicona para un diseño más cómodo e imperceptible.</p>
+                    <a class="card-cta js-open-modal">Ver detalle →</a>
+                </article>
+
+                <article class="article-card"
+                         data-title="Combinar con Corrector"
+                         data-image="https://images.unsplash.com/photo-1550745165-9bc0b252726a?q=80&w=2670&auto=format&fit=crop"
+                         data-description="Unimos el hardware del dispositivo con un ecosistema ya creado como lo es el corrector de postura, el cual es importante para poder corregir la postura y acostumbrarse.">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1550745165-9bc0b252726a?q=80&w=2670&auto=format&fit=crop');"></div>
+                    <h3 class="card-title">Combinar con Corrector</h3>
+                    <p class="card-description">Unimos el dispositivo con un corrector de postura para no tener problemas a futuro y no sufrir aquellos dolores.</p>
+                    <a class="card-cta js-open-modal">Ver detalle →</a>
+                </article>
+
+                <article class="article-card"
+                         data-title="Adaptar Gamificación"
+                         data-image="https://images.unsplash.com/photo-1541560052-5e13a7a3f568?q=80&w=2574&auto=format&fit=crop"
+                         data-description="Para transformar la corrección postural de una tarea a un hábito diario motivador, integramos nuestro hardware con un ecosistema de software dinámico. Inspirados en el éxito de las aplicaciones líderes de fitness y bienestar, hemos diseñado un sistema de gamificación que fomenta el uso constante y celebra el progreso del usuario.">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1541560052-5e13a7a3f568?q=80&w=2574&auto=format&fit=crop');"></div>
+                    <h3 class="card-title">Adaptar Gamificación</h3>
+                    <p class="card-description">El dispositivo se convierte en un compañero interactivo en el viaje hacia una mejor salud postural.</p>
+                    <a class="card-cta js-open-modal">Ver detalle →</a>
+                </article>
+                
+                <article class="article-card"
+                         data-title="Modificar Feedback"
+                         data-image="https://images.unsplash.com/photo-1531327163821-c38a4d4b392a?q=80&w=2526&auto=format&fit=crop"
+                         data-description="Entendemos que la simplicidad es clave. Por eso, hemos diseñado nuestro corrector de postura para que sea totalmente autónomo y personalizable sin necesidad de una aplicación móvil. Todo el control está al alcance de tu mano, directamente en el dispositivo.">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1531327163821-c38a4d4b392a?q=80&w=2526&auto=format&fit=crop');"></div>
+                    <h3 class="card-title">Modificar Feedback</h3>
+                    <p class="card-description">El dispositivo confirma cada cambio con vibración, haciéndolo independiente del teléfono.</p>
+                    <a class="card-cta js-open-modal">Ver detalle →</a>
+                </article>
+
+                <article class="article-card"
+                         data-title="Poner Otro Uso"
+                         data-image="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=2720&auto=format&fit=crop"
+                         data-description="Exploramos cómo el dispositivo podría tener otros usos más allá de la corrección pasiva. Creamos un 'modo entrenamiento' que permite utilizar el sensor como guía en sesiones de fisioterapia, yoga o pilates, asegurando la correcta alineación de la columna vertebral en posturas y movimientos clave.">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=2720&auto=format&fit=crop');"></div>
+                    <h3 class="card-title">Poner Otro Uso</h3>
+                    <p class="card-description">Modo entrenamiento para fisioterapia o yoga, asegurando la alineación correcta.</p>
+                    <a class="card-cta js-open-modal">Ver detalle →</a>
+                </article>
+
+                <article class="article-card"
+                         data-title="Eliminar Botones"
+                         data-image="https://images.unsplash.com/photo-1599249083328-0c6ad2d36376?q=80&w=2574&auto=format&fit=crop"
+                         data-description="En la búsqueda de la simplicidad y la durabilidad definitivas, hemos creado un dispositivo completamente libre de botones. Su diseño es una superficie única, sellada y minimalista, que elimina cualquier elemento externo para ofrecer una experiencia de uso superior y una resistencia inigualable.">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1599249083328-0c6ad2d36376?q=80&w=2574&auto=format&fit=crop');"></div>
+                    <h3 class="card-title">Eliminar Botones</h3>
+                    <p class="card-description">Control mediante gestos simples e intuitivos, sin botones físicos.</p>
+                    <a class="card-cta js-open-modal">Ver detalle →</a>
+                </article>
+
+                <article class="article-card"
+                         data-title="Reordenar Carga"
+                         data-image="https://images.unsplash.com/photo-1610438235354-a1ae38a54b99?q=80&w=2670&auto=format&fit=crop"
+                         data-description="Finalmente, reordenamos el proceso de carga para hacerlo más simple y robusto. Reemplazamos el tradicional puerto USB por un sistema de carga magnética inalámbrica. Esto no solo elimina una apertura vulnerable al polvo y la humedad, sino que también hace que la conexión del cargador sea un gesto rápido y sin esfuerzo.">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1610438235354-a1ae38a54b99?q=80&w=2670&auto=format&fit=crop');"></div>
+                    <h3 class="card-title">Reordenar Carga</h3>
+                    <p class="card-description">Sistema de carga magnética inalámbrica, eliminando puertos para mejorar durabilidad.</p>
+                    <a class="card-cta js-open-modal">Ver detalle →</a>
+                </article>
+            </div>
+        </div>
+    </div>
+    <!-- Section 3: Fabricación -->
+    <div class="content-section" id="fabricacion">
+        <div class="section-header">
+            <h2>Del Concepto a la Realidad</h2>
+            <p>Un vistazo a nuestro proceso de fabricación digital, donde las ideas toman forma física a través de la tecnología y la colaboración en equipo.</p>
+        </div>
+        
+        <div class="fabrication-layout">
+            <aside class="sidebar">
+                <h3>Fases del Proyecto</h3>
+                <div class="profile-card">
+                    <div class="profile-avatar">
+                        <img src="abel.png" alt="Abel - Equipo de Diseño">
+                    </div>
+                    <div class="profile-info">
+                        <h4>Conceptualización</h4>
+                        <p>Equipo de Diseño</p>
+                    </div>
+                </div>
+                <div class="profile-card">
+                    <div class="profile-avatar">
+                        <img src="paulo.png" alt="Paulo - Ingeniería de Producto">
+                    </div>
+                    <div class="profile-info">
+                        <h4>Diseño CAD</h4>
+                        <p>Ingeniería de Producto</p>
+                    </div>
+                </div>
+                <div class="profile-card">
+                    <div class="profile-avatar">
+                        <img src="yo.png" alt="Matías - Laboratorio de Fabricación">
+                    </div>
+                    <div class="profile-info">
+                        <h4>Prototipado 3D</h4>
+                        <p>Laboratorio de Fabricación</p>
+                    </div>
+                </div>
+                <div class="profile-card">
+                    <div class="profile-avatar">
+                        <img src="lira.png" alt="Lira - Pruebas de Usuario">
+                    </div>
+                    <div class="profile-info">
+                        <h4>Control de Calidad</h4>
+                        <p>Pruebas de Usuario</p>
+                    </div>
+                </div>
+            </aside>
+            
+            <div class="main-content">
+                <div class="content-block">
+                    <h3>Modelado 3D</h3>
+                    <p class="tagline">Diseño Ergonómico en Fusion 360</p>
+                    <p>El primer paso fue diseñar la carcasa del dispositivo. Se priorizó una forma ergonómica que se adaptara a la curvatura de la espalda y un diseño compacto para albergar la batería, el microcontrolador y el motor de vibración.</p>
+                    <img src="https://i.all3dp.com/wp-content/uploads/2021/08/09142718/a-render-of-the-part-in-fusion-360-prusa-210809.jpg" alt="Modelo 3D CAD del corrector de postura">
+                </div>
+                
+                <div class="content-block">
+                    <h3>Impresión 3D</h3>
+                    <p class="tagline">Prototipado Rápido y Funcional</p>
+                    <p>Utilizamos una impresora 3D para crear prototipos rápidos y funcionales. Esto nos permitió realizar pruebas físicas de ajuste, tamaño y comodidad, iterando varias veces hasta alcanzar el modelo final.</p>
+                    <p>El proceso de impresión 3D nos permitió experimentar con diferentes geometrías y realizar ajustes rápidos basados en las pruebas de usuario. Cada iteración mejoraba aspectos como el peso, la comodidad y la distribución de componentes internos.</p>
+                    
+                    <div class="media-carousel-container">
+                        <div class="carousel-nav">
+                            <button id="mediaPrevBtn" class="carousel-nav-btn">←</button>
+                            <button id="mediaNextBtn" class="carousel-nav-btn">→</button>
+                        </div>
+                        
+                        <div class="media-carousel" id="mediaCarousel">
+                            <div class="media-item">
+                                <img src="impres.jpg" alt="Proceso de impresión 3D">
+                                <div class="media-caption">
+                                    <h4>Prototipo Final</h4>
+                                    <p>resultado de la impresión 3D</p>
+                                </div>
+                            </div>
+                            
+                            <div class="media-item">
+                                <img src="crrra.jpg" alt="Prototipo terminado">
+                                <div class="media-caption">
+                                    <h4>Impresión en Proceso</h4>
+                                    <p>Prototipo siendo fabricado en impresora 3D</p>
+                                </div>
+                            </div>
+                            
+                            <div class="media-item">
+                                <video controls>
+                                    <source src="Video de WhatsApp 2025-10-09 a las 11.19.59_47551544.mp4" type="video/mp4">
+                                    Tu navegador no soporta el elemento de video.
+                                </video>
+                                <div class="media-caption">
+                                    <h4>Demostración en Video</h4>
+                                    <p>Funcionamiento del prototipo impreso</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+        
+            </div>
+        </div>
+    </div>
+    <!-- Section 4: Galería -->
+    <div class="content-section" id="galeria">
+        <div class="section-header">
+            <h2>Visual Assets</h2>
+            <p>Documentación visual del proceso de desarrollo y prototipado de POSTUREVIBE</p>
+        </div>
+        
+        <div class="gallery-grid">
+            <div class="nominee-card">
+                <a href="#" aria-label="Ver detalles de Bocetos y Conceptos Iniciales">
+                    <div class="card-image-wrapper">
+                        <img src="protex.png" alt="Bocetos iniciales del concepto">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span class="meta-date">FASE 1</span>
+                            <div class="meta-icons">
+                                <span>✎ Tinkercad</span>
+                            </div>
+                        </div>
+                        <h3 class="card-title">Bocetos y Conceptos</h3>
+                        <p class="card-credit">POR EQUIPO DE DISEÑO</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="nominee-card">
+                <a href="#" aria-label="Ver detalles de Render 3D del Producto">
+                    <div class="card-image-wrapper">
+                        <img src="https://cdn.dribbble.com/users/1063469/screenshots/11799732/media/83b2b8969b83b8c34749f75f739607a9.png?resize=1000x750&vertical=center" alt="Render 3D del producto final">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span class="meta-date">FASE 2</span>
+                            <div class="meta-icons">
+                                <span>❒ Fusion 360</span>
+                            </div>
+                        </div>
+                        <h3 class="card-title">Render 3D del Producto</h3>
+                        <p class="card-credit">POR EQUIPO DE MODELADO</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="nominee-card">
+                <a href="#" aria-label="Ver detalles de Prototipos Impresos en 3D">
+                    <div class="card-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1632593596531-e4538905354f?q=80&w=2574&auto=format&fit=crop" alt="Prototipos funcionales impresos en 3D">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span class="meta-date">FASE 3</span>
+                            <div class="meta-icons">
+                                <span>♺ Impresión FDM</span>
+                            </div>
+                        </div>
+                        <h3 class="card-title">Prototipos Impresos</h3>
+                        <p class="card-credit">POR LAB DE FABRICACIÓN</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="nominee-card">
+                <a href="#" aria-label="Ver detalles de Visualización del Producto en Uso">
+                    <div class="card-image-wrapper">
+                        <img src="impres.jpg" alt="Mockup del producto en uso">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span class="meta-date">FASE 4</span>
+                            <div class="meta-icons">
+                                <span>★ Marketing</span>
+                            </div>
+                        </div>
+                        <h3 class="card-title">Producto en Uso</h3>
+                        <p class="card-credit">POR EQUIPO CREATIVO</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>Investigación e Innovación Tecnológica</strong></p>
+    </footer>
+
+    <!-- Modal -->
+    <div id="modal" class="modal-overlay">
+        <div class="modal-content">
+            <button id="closeModalBtn" class="close-btn">&times;</button>
+            <img id="modalImage" src="" alt="Imagen de detalle" class="modal-image">
+            <h2 id="modalTitle"></h2>
+            <p id="modalDescription"></p>
+        </div>
+    </div>
+    <script>
+        // --- NAVEGACIÓN ENTRE SECCIONES ---
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    // Ocultar todas las secciones
+                    document.querySelectorAll('.content-section').forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    // Mostrar sección objetivo
+                    target.classList.add('active');
+                    
+                    // Actualizar botones activos en la navegación
+                    document.querySelectorAll('.week-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    const targetId = this.getAttribute('href').substring(1);
+                    document.querySelectorAll(`a[href="#${targetId}"]`).forEach(link => {
+                        if (link.classList.contains('week-btn')) {
+                            link.classList.add('active');
+                        }
+                    });
+                    
+                    // Scroll suave
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // --- LÓGICA DEL CARRUSEL ---
+        const carousel = document.getElementById('carousel');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const scrollAmount = 350; // El ancho de una tarjeta (320px) + el gap (30px)
+
+        if (carousel && prevBtn && nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                carousel.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            });
+            prevBtn.addEventListener('click', () => {
+                carousel.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+            });
+        }
+
+        // --- LÓGICA DE LA VENTANA MODAL ---
+        const modal = document.getElementById('modal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const openModalLinks = document.querySelectorAll('.js-open-modal');
+        
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDescription = document.getElementById('modalDescription');
+        const modalImage = document.getElementById('modalImage');
+
+        function openModal(title, description, imageSrc) {
+            modalTitle.textContent = title;
+            modalDescription.textContent = description;
+            modalImage.src = imageSrc;
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        openModalLinks.forEach(link => {
+            link.addEventListener('click', (event) => {
+                event.preventDefault();
+                const card = link.closest('.article-card');
+                const title = card.dataset.title;
+                const description = card.dataset.description;
+                const imageSrc = card.dataset.image;
+                openModal(title, description, imageSrc);
+            });
+        });
+
+        if (closeModalBtn) {
+            closeModalBtn.addEventListener('click', closeModal);
+        }
+
+        if (modal) {
+            modal.addEventListener('click', (event) => {
+                if (event.target === modal) {
+                    closeModal();
+                }
+            });
+        }
+
+        // Cerrar con la tecla 'Escape'
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && modal.classList.contains('active')) {
+                closeModal();
+            }
+        });
+
+        // --- ANIMACIÓN AL HACER SCROLL ---
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Aplicar animación a las tarjetas
+        document.querySelectorAll('.ps-card, .article-card, .nominee-card, .content-block').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // --- LÓGICA DEL CARRUSEL DE MEDIOS ---
+        const mediaCarousel = document.getElementById('mediaCarousel');
+        const mediaPrevBtn = document.getElementById('mediaPrevBtn');
+        const mediaNextBtn = document.getElementById('mediaNextBtn');
+        const mediaScrollAmount = 320; // El ancho de un item (300px) + el gap (20px)
+
+        if (mediaCarousel && mediaPrevBtn && mediaNextBtn) {
+            mediaNextBtn.addEventListener('click', () => {
+                mediaCarousel.scrollBy({ left: mediaScrollAmount, behavior: 'smooth' });
+            });
+            
+            mediaPrevBtn.addEventListener('click', () => {
+                mediaCarousel.scrollBy({ left: -mediaScrollAmount, behavior: 'smooth' });
+            });
+        }
+    </script>
+</body>
+</html>

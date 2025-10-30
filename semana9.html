@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POSTUREVIDE - Análisis y Fabricación Digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-green: #1a4d3f;
+            --teal: #2dd4bf;
+            --light-bg: #f0fdf4;
+            --white: #ffffff;
+            --text-dark: #1f2937;
+            --text-gray: #6b7280;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--text-dark);
+            background: var(--white);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .nav-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--dark-green);
+            padding: 1rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .week-selector {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .week-btn {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            color: var(--white);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .week-btn:hover,
+        .week-btn.active {
+            background: var(--teal);
+            border-color: var(--teal);
+            color: var(--dark-green);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            margin-top: 80px;
+            background: var(--dark-green);
+            color: var(--white);
+            padding: 80px 3rem;
+            text-align: center;
+        }
+
+        .hero-section div[style*="flex"] div:first-child {
+            text-align: left;
+        }
+
+        .hero-date {
+            color: var(--teal);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .hero-section h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--teal);
+        }
+
+        /* Navigation Tabs */
+        .tabs-nav {
+            background: var(--light-bg);
+            padding: 30px 0;
+            position: sticky;
+            top: 80px;
+            z-index: 999;
+        }
+
+        .tabs-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding: 0 20px;
+        }
+
+        .tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 1rem 2rem;
+            background: var(--white);
+            color: var(--dark-green);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .tab-btn:hover,
+        .tab-btn.active {
+            background: var(--teal);
+            border-color: var(--teal);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(45, 212, 191, 0.3);
+        }
+
+        /* Content Section */
+        .content-section {
+            display: none;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 80px 3rem;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--dark-green);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Table Styles */
+        .table-container {
+            background: var(--white);
+            border: 2px solid var(--light-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            margin: 40px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--dark-green);
+            color: var(--white);
+        }
+
+        thead th {
+            padding: 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid var(--light-bg);
+            transition: background 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background: var(--light-bg);
+        }
+
+        tbody td {
+            padding: 20px;
+            color: var(--text-gray);
+        }
+
+        /* Criteria Section */
+        .criteria-box {
+            background: linear-gradient(135deg, var(--light-bg) 0%, var(--white) 100%);
+            border-left: 5px solid var(--teal);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+        }
+
+        .criteria-box h3 {
+            color: var(--dark-green);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .criteria-box ul {
+            list-style: none;
+            margin-left: 20px;
+        }
+
+        .criteria-box li {
+            color: var(--text-gray);
+            margin: 15px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .criteria-box li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--teal);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        /* Adjustments Grid */
+        .adjustments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .adjustment-card {
+            background: var(--white);
+            border: 2px solid var(--light-bg);
+            border-radius: 20px;
+            padding: 35px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .adjustment-card:hover {
+            border-color: var(--teal);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .adjustment-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .adjustment-card h4 {
+            color: var(--dark-green);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .adjustment-card p {
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        /* Process Carousel */
+        .process-carousel {
+            margin: 60px 0;
+            position: relative;
+        }
+
+        .carousel-controls {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .carousel-arrow {
+            background: var(--teal);
+            color: var(--dark-green);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            font-weight: 700;
+        }
+
+        .carousel-arrow:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(45, 212, 191, 0.4);
+        }
+
+        .carousel-track {
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 20px 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--teal) var(--light-bg);
+        }
+
+        .carousel-track::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .carousel-track::-webkit-scrollbar-track {
+            background: var(--light-bg);
+            border-radius: 10px;
+        }
+
+        .carousel-track::-webkit-scrollbar-thumb {
+            background: var(--teal);
+            border-radius: 10px;
+        }
+
+        .process-card {
+            min-width: 400px;
+            background: var(--white);
+            border: 2px solid var(--light-bg);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .process-card:hover {
+            border-color: var(--teal);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .process-card h4 {
+            color: var(--dark-green);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .process-card p {
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        /* Roles Grid */
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin: 60px 0;
+        }
+
+        .role-card {
+            background: var(--white);
+            border: 2px solid var(--light-bg);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .role-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--teal);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .role-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .role-card:hover {
+            border-color: var(--teal);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .role-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .role-card h4 {
+            color: var(--dark-green);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .role-card ul {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .role-card li {
+            color: var(--text-gray);
+            padding: 10px 0;
+            padding-left: 25px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .role-card li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--teal);
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .role-member {
+            background: var(--light-bg);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .role-member img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--white);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .role-member-info {
+            flex: 1;
+        }
+
+        .role-member h5 {
+            color: var(--dark-green);
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .role-member p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Process Gallery */
+        .process-gallery {
+            margin: 40px 0 60px 0;
+            background: var(--light-bg);
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .process-gallery h3 {
+            color: var(--dark-green);
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .gallery-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .gallery-item {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .gallery-caption {
+            padding: 20px;
+        }
+
+        .gallery-caption h4 {
+            color: var(--dark-green);
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .gallery-caption p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-green);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 80px;
+        }
+
+        footer p {
+            margin: 5px 0;
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+
+            .nav-menu {
+                padding: 1rem;
+            }
+
+            .week-selector {
+                display: none;
+            }
+
+            .adjustments-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .roles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .process-card {
+                min-width: 300px;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            thead th,
+            tbody td {
+                padding: 15px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-menu">
+        <div class="logo">POSTUREVIBE</div>
+        <div class="week-selector">
+            <a href="index.html" class="week-btn " data-week="1">S1</a>
+            <a href="semana3.html" class="week-btn" data-week="3">S3</a>
+            <a href="semana6.html" class="week-btn" data-week="6">S6</a>
+            <a href="semana8.html" class="week-btn" data-week="8">S8</a>
+            <a href="semana9.html" class="week-btn active" data-week="9">S9</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 60px; max-width: 1200px; margin: 0 auto; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 300px;">
+                <p class="hero-date">OCTUBRE 2024</p>
+                <h1>Análisis y Fabricación Digital</h1>
+                <p class="hero-subtitle">POSTUREVIDE</p>
+            </div>
+            <div style="flex: 0 0 auto;">
+                <img src="ChatGPT Image 29 oct 2025, 08_00_35 p.m..png" alt="Análisis de Fabricación Digital - ChatGPT" style="max-width: 350px; width: 100%; height: auto; border-radius: 20px; box-shadow: 0 15px 40px rgba(45, 212, 191, 0.3); border: 3px solid rgba(45, 212, 191, 0.2); transition: transform 0.3s ease, box-shadow 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 20px 50px rgba(45, 212, 191, 0.4)'" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 15px 40px rgba(45, 212, 191, 0.3)'">
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs-nav">
+        <div class="tabs-container">
+            <a href="#inicio" class="tab-btn active">⭐ Inicio</a>
+            <a href="#clasificacion" class="tab-btn">📋 Clasificación</a>
+            <a href="#ajustes" class="tab-btn">🔧 Ajustes</a>
+            <a href="#roles" class="tab-btn">👥 Roles</a>
+        </div>
+    </div>
+
+    <!-- Section 1: Inicio (Welcome) -->
+    <div class="content-section active" id="inicio">
+        <div class="section-header">
+            <h2>Bienvenido al Análisis de Fabricación Digital</h2>
+            <p>Explora cada fase del proceso de fabricación de POSTUREVIDE: desde la clasificación de piezas hasta la asignación de roles del equipo</p>
+        </div>
+
+        <div class="adjustments-grid">
+            <div class="adjustment-card">
+                <div class="adjustment-icon">📋</div>
+                <h4>Clasificación de Piezas</h4>
+                <p>Análisis detallado de cada componente y su método de fabricación óptimo</p>
+            </div>
+
+            <div class="adjustment-card">
+                <div class="adjustment-icon">🔧</div>
+                <h4>Ajustes Previos</h4>
+                <p>Verificaciones esenciales para garantizar calidad y precisión</p>
+            </div>
+
+            <div class="adjustment-card">
+                <div class="adjustment-icon">👥</div>
+                <h4>Roles del Equipo</h4>
+                <p>Especialistas dedicados en cada área del proyecto</p>
+            </div>
+
+            <div class="adjustment-card">
+                <div class="adjustment-icon">⚙️</div>
+                <h4>Proceso Completo</h4>
+                <p>Documentación paso a paso de la fabricación</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 2: Clasificación -->
+    <div class="content-section" id="clasificacion">
+        <div class="section-header">
+            <h2>Clasificación de Piezas</h2>
+            <p>Análisis detallado del tipo de fabricación para cada componente del proyecto</p>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pieza</th>
+                        <th>Tipo de Fabricación</th>
+                        <th>Justificación</th>
+                        <th>Material Sugerido</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Recipiente del sensor</strong></td>
+                        <td>Impresión 3D</td>
+                        <td>Se utilizará para poder poner el sensor</td>
+                        <td>PLA</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tapa Superior</strong></td>
+                        <td>Impresión 3D</td>
+                        <td>Se utilizará para poder cerrar la parte Superior del proyecto</td>
+                        <td>PLA</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Logo de inicio</strong></td>
+                        <td>Corte Láser</td>
+                        <td>Se utilizará para poder prender el proyecto</td>
+                        <td>PLA</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="criteria-box">
+            <h3>Criterios de Selección</h3>
+            <ul>
+                <li><strong>Impresión 3D:</strong> pieza utilizada principalmente para hacer el prototipo</li>
+                <li><strong>Corte láser:</strong> pieza fundamental para poner en funcionamiento el prototipo</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Section 3: Ajustes -->
+    <div class="content-section" id="ajustes">
+        <div class="section-header">
+            <h2>Ajustes Previos a la Fabricación</h2>
+            <p>Verificaciones esenciales para garantizar la calidad y precisión en el proceso de manufactura</p>
+        </div>
+
+        <div class="adjustments-grid">
+            <div class="adjustment-card">
+                <div class="adjustment-icon">📏</div>
+                <h4>Medidas y Tolerancias</h4>
+                <p>Se dejo una tolerancia de 0.2 mm, por lo que la ranura sería de 3.2 mm para que la tapa entre sin dificultad.</p>
+            </div>
+
+            <div class="adjustment-card">
+                <div class="adjustment-icon">📐</div>
+                <h4>Espesor del Material</h4>
+                <p>Al utilizar PLA como material principal , nuestro espesor de material sera 
+                    1.75 mm para que las funciones puedan funcionar correctamente.
+                </p>
+            </div>
+
+            <div class="adjustment-card">
+                <div class="adjustment-icon">🔄</div>
+                <h4>Orientación de Impresión</h4>
+                <p>Voy a imprimir una figura en forma de “cuadrado”.
+Si la coloco de pie, el brazo superior necesitará soportes para no caer durante la impresión.   Por esa razón, se colora de forma horizontal.</p>
+            </div>
+
+            <div class="adjustment-card">
+                <div class="adjustment-icon">🗄</div>
+                <h4>Layout de Corte</h4>
+                <p>Voy a cortar las partes de una maqueta en cartón de 2 mm usando el láser.
+Antes de exportar, organizo las piezas en el software (como Illustrator o CorelDRAW) de manera que todas estén bien distribuidas dentro del área del cartón, dejando solo un pequeño espacio entre ellas (1–2 mm).</p>
+            </div>
+        </div>
+
+        <div class="section-header" style="margin-top: 80px;">
+            <h2>Proceso de Preparación y Ajustes</h2>
+        </div>
+
+        <!-- Galería de Imágenes del Proceso -->
+        <div class="process-gallery">
+            <div class="gallery-images">
+                <div class="gallery-item">
+                    <img src="protec20..png" alt="Proceso de fabricación - Etapa 1">
+                    <div class="gallery-caption">
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="image.png" alt="Proceso de fabricación - Etapa 2">
+                    <div class="gallery-caption">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="process-carousel">
+            <div class="carousel-controls">
+                <button class="carousel-arrow" id="prevProcess">❮</button>
+                <button class="carousel-arrow" id="nextProcess">❯</button>
+            </div>
+
+            <div class="carousel-track" id="processTrack">
+                <div class="process-card">
+                    <h4>Configuración de Parámetros</h4>
+                    <p>Realizo el ajuste de velocidades y temperaturas para la impresión 3D, optimizando los parámetros del filamento PLA para obtener la mejor calidad de impresión. Configuro la temperatura de extrusión entre 200 y 210 °C, la temperatura de la cama a 60 °C y establezco una velocidad de impresión de 50 mm/s.</p>
+                </div>
+
+                <div class="process-card">
+                    <h4>Layout de Corte Optimizado</h4>
+                    <p>Realizo una distribución eficiente de las piezas para el corte láser, organizando todos los componentes en una sola hoja para minimizar el desperdicio de material y reducir los tiempos de fabricación. De esta manera, maximizo el aprovechamiento del material disponible.</p>
+                </div>
+
+                <div class="process-card">
+                    <h4>Verificación de Tolerancias</h4>
+                    <p>Se realizo una revisión exhaustiva de todas las medidas críticas y puntos de ensamblaje; verifico que las piezas encajen correctamente teniendo en cuenta las variaciones propias de cada proceso de fabricación. Me aseguro de ajustar tolerancias y comprobar interferencias para garantizar un ensamblaje preciso y funcional.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 4: Roles -->
+    <div class="content-section" id="roles">
+        <div class="section-header">
+            <h2>Asignación de Roles del Equipo</h2>
+            <p>Cada miembro del equipo aporta su experiencia especializada para el éxito del proyecto</p>
+        </div>
+
+        <div class="roles-grid">
+            <div class="role-card">
+                <div class="role-icon">🖨️</div>
+                <h4>Impresión 3D</h4>
+                <ul>
+                    <li>Preparar y exportar archivos STL optimizados</li>
+                    <li>Configurar parámetros de impresión avanzados</li>
+                    <li>Estimar tiempos y costos de producción</li>
+                    <li>Control de calidad post-impresión</li>
+                </ul>
+                <div class="role-member">
+                    <img src="paulo.png" alt="Paulo Santos">
+                    <div class="role-member-info">
+                        <h5>Paulo Santos</h5>
+                        <p>Especialista en Fabricación Aditiva</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="role-card">
+                <div class="role-icon">✂️</div>
+                <h4>Corte Láser</h4>
+                <ul>
+                    <li>Generar archivos vectoriales (SVG/DXF)</li>
+                    <li>Optimizar layout para máximo aprovechamiento</li>
+                    <li>Configurar software de corte profesional</li>
+                    <li>Acabados y post-procesamiento</li>
+                </ul>
+                <div class="role-member">
+                    <img src="abel.png" alt="Abel Quispe">
+                    <div class="role-member-info">
+                        <h5>Abel Quispe</h5>
+                        <p>Experto en Corte de Precisión</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="role-card">
+                <div class="role-icon">📝</div>
+                <h4>Documentación</h4>
+                <ul>
+                    <li>Registrar el proceso completo del proyecto</li>
+                    <li>Fotografía técnica y de presentación</li>
+                    <li>Actualizar portafolio digital del grupo</li>
+                    <li>Crear manuales de usuario y técnicos</li>
+                </ul>
+                <div class="role-member">
+                    <img src="yo.png" alt="Matias Cohaila">
+                    <div class="role-member-info">
+                        <h5>Matias Cohaila</h5>
+                        <p>Responsable de Comunicación</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="role-card">
+                <div class="role-icon">🔧</div>
+                <h4>Ensamblaje</h4>
+                <ul>
+                    <li>Probar encajes y tolerancias dimensionales</li>
+                    <li>Proponer mejoras en el diseño</li>
+                    <li>Coordinar el proceso de integración final</li>
+                    <li>Validación funcional del prototipo</li>
+                </ul>
+                <div class="role-member">
+                    <img src="lira.png" alt="Anderson Ninahuaman">
+                    <div class="role-member-info">
+                        <h5>Anderson Ninahuaman</h5>
+                        <p>Ingeniero de Integración</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>Investigación e Innovación Tecnológica</strong></p>
+    </footer>
+
+    <script>
+        // Navegación entre secciones
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    // Ocultar todas las secciones
+                    document.querySelectorAll('.content-section').forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    // Mostrar sección objetivo
+                    target.classList.add('active');
+                    
+                    // Actualizar botones activos
+                    document.querySelectorAll('.week-btn, .tab-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    const targetId = this.getAttribute('href').substring(1);
+                    document.querySelectorAll(`a[href="#${targetId}"]`).forEach(link => {
+                        link.classList.add('active');
+                    });
+                    
+                    // Scroll suave
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Carrusel de procesos
+        const processTrack = document.getElementById('processTrack');
+        const prevProcess = document.getElementById('prevProcess');
+        const nextProcess = document.getElementById('nextProcess');
+        const scrollAmount = 450;
+
+        if (processTrack && prevProcess && nextProcess) {
+            nextProcess.addEventListener('click', () => {
+                processTrack.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            });
+            prevProcess.addEventListener('click', () => {
+                processTrack.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+            });
+        }
+
+        // Animaciones al scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.adjustment-card, .role-card, .process-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

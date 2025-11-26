@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POSTUREVIDE - Corrector de Postura - Semana 6</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-green: #1a4d3f;
+            --teal: #2dd4bf;
+            --light-bg: #f0fdf4;
+            --white: #ffffff;
+            --text-dark: #1f2937;
+            --text-gray: #6b7280;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--text-dark);
+            background: var(--white);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .nav-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--dark-green);
+            padding: 1rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .week-selector {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .week-btn {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            color: var(--white);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .week-btn:hover,
+        .week-btn.active {
+            background: var(--teal);
+            border-color: var(--teal);
+            color: var(--dark-green);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            margin-top: 80px;
+            background: var(--dark-green);
+            color: var(--white);
+            padding: 100px 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--teal);
+            margin-bottom: 1rem;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--teal);
+            color: var(--dark-green);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-right: 15px;
+            margin-bottom: 15px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(45, 212, 191, 0.3);
+        }
+
+        .hero-visual {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .visual-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            transition: transform 0.3s ease;
+        }
+
+        .visual-card:hover {
+            transform: scale(1.05);
+        }
+
+        /* Content Section */
+        .content-section {
+            display: none;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 80px 3rem;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--dark-green);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Prototype Gallery */
+        .prototype-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin: 60px 0;
+        }
+
+        .gallery-item {
+            background: var(--white);
+            border: 2px solid var(--light-bg);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            border-color: var(--teal);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .gallery-item h3 {
+            color: var(--dark-green);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .image-placeholder {
+            background: linear-gradient(135deg, var(--light-bg) 0%, #e0f2f1 100%);
+            border-radius: 15px;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--dark-green);
+        }
+
+        .gallery-item p {
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        /* Research Section */
+        .research-box {
+            background: linear-gradient(135deg, var(--light-bg) 0%, var(--white) 100%);
+            border-left: 5px solid var(--teal);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+        }
+
+        .research-box h3 {
+            color: var(--dark-green);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .research-box p {
+            color: var(--text-gray);
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        /* Techniques Grid */
+        .techniques-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .technique-card {
+            background: var(--white);
+            border: 2px solid var(--light-bg);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .technique-card:hover {
+            border-color: var(--teal);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .technique-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .technique-card h4 {
+            color: var(--dark-green);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .technique-card p {
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        /* Design Details */
+        .design-highlight {
+            background: var(--dark-green);
+            color: var(--white);
+            padding: 50px;
+            border-radius: 20px;
+            margin: 60px 0;
+        }
+
+        .design-highlight h3 {
+            color: var(--teal);
+            font-size: 2rem;
+            margin-bottom: 25px;
+        }
+
+        .design-highlight p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        /* Process Steps */
+        .process-steps {
+            margin: 60px 0;
+        }
+
+        .step-item {
+            background: var(--white);
+            border: 2px solid var(--light-bg);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .step-item:hover {
+            border-color: var(--teal);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .step-number {
+            background: var(--teal);
+            color: var(--dark-green);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .step-item h4 {
+            color: var(--dark-green);
+            font-size: 1.5rem;
+        }
+
+        .step-item p {
+            color: var(--text-gray);
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        /* Reflection Section */
+        .reflection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .reflection-card {
+            background: var(--white);
+            border: 2px solid var(--light-bg);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .reflection-card:hover {
+            border-color: var(--teal);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .reflection-card h4 {
+            color: var(--dark-green);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .reflection-icon {
+            font-size: 2rem;
+        }
+
+        .reflection-card p {
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        .reflection-card ul {
+            margin-left: 20px;
+            color: var(--text-gray);
+        }
+
+        .reflection-card li {
+            margin: 12px 0;
+            line-height: 1.8;
+        }
+
+        /* Innovation Box */
+        .innovation-box {
+            background: linear-gradient(135deg, var(--teal) 0%, #14b8a6 100%);
+            color: var(--dark-green);
+            padding: 60px;
+            border-radius: 20px;
+            margin: 60px 0;
+            box-shadow: 0 20px 60px rgba(45, 212, 191, 0.3);
+        }
+
+        .innovation-box h3 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        .innovation-box p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-green);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 80px;
+        }
+
+        footer p {
+            margin: 5px 0;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 968px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-menu {
+                padding: 1rem;
+            }
+
+            .week-selector {
+                display: none;
+            }
+
+            .prototype-gallery,
+            .reflection-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-menu">
+        <div class="logo">POSTUREVIBE</div>
+        <div class="week-selector">
+            <a href="index.html" class="week-btn">S1</a>
+            <a href="semana3.html" class="week-btn">S3</a>
+            <a href="semana6.html" class="week-btn active">S6</a>
+            <a href="semana8.html" class="week-btn">S8</a>
+            <a href="semana9.html" class="week-btn">S10</a>
+            <a href="semana12.html" class="week-btn">S12</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>POSTUREVIDE</h1>
+                <p class="hero-subtitle">Corrector de Postura Inteligente</p>
+                <p>Innovación en Fabricación Digital y Corte Láser. Dispositivo inteligente fabricado con precisión mediante tecnología de corte láser y ensamblaje sin adhesivos.</p>
+                
+            </div>
+            <div class="hero-visual">
+                <img src="proto3.png" alt="Silla Inteligente con IA" style="width: 100%; height: auto; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.15);">
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <div style="background: var(--light-bg); padding: 30px 0; position: sticky; top: 80px; z-index: 999;">
+        <div style="max-width: 1400px; margin: 0 auto; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; padding: 0 20px;">
+            <a href="#resultado" class="cta-button">Resultado Final</a>
+            <a href="#investigacion" class="cta-button">Investigación</a>
+            <a href="#diseno" class="cta-button">Diseño</a>
+            <a href="#fabricacion" class="cta-button">Fabricación</a>
+            <a href="#reflexion" class="cta-button">Reflexión</a>
+        </div>
+    </div>
+
+    <!-- Section 1: Resultado Final -->
+    <div class="content-section active" id="resultado">
+        <div class="section-header">
+            <h2>Prototipo Físico Ensamblado</h2>
+            <p>Explora la culminación de nuestro trabajo: el corrector de postura inteligente completamente funcional, fabricado con precisión mediante corte láser y ensamblaje meticuloso.</p>
+        </div>
+
+        <div class="prototype-gallery">
+            <div class="gallery-item">
+                <h3>Visión General del Prototipo</h3>
+                <div class="image-placeholder">📸</div>
+                <p>El dispositivo se integra discretamente a un corrector de espalda, ofreciendo una solución efectiva para la corrección de la postura.</p>
+            </div>
+
+            <div class="gallery-item">
+                <h3>Detalle de Encastres</h3>
+                <div class="image-placeholder">🔗</div>
+                <p>Las uniones por encastre demuestran la precisión del corte láser, logrando uniones firmas sin adhesivos.</p>
+            </div>
+
+            <div class="gallery-item">
+                <h3>Funcionalidad y Acabado</h3>
+                <div class="image-placeholder">⚡</div>
+                <p>La electrónica quedará protegida y el grabado del logo añade un toque profesional al producto.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 2: Investigación -->
+    <div class="content-section" id="investigacion">
+        <div class="section-header">
+            <h2>1. Investigación: Corte Láser y Encastres</h2>
+            <p>Exploramos los fundamentos del corte láser, sus técnicas y la aplicación de encastres para un ensamblaje robusto y preciso en nuestro prototipo.</p>
+        </div>
+
+        <div class="research-box">
+            <h3>Marco Teórico del Corte Láser</h3>
+            <p>
+                El corte láser es un proceso térmico de alta precisión que utiliza un rayo concentrado para fundir o vaporizar el material, esencial para garantizar las tolerancias mínimas requeridas por los encastres.
+            </p>
+        </div>
+
+        <div class="section-header" style="margin-top: 60px;">
+            <h2>Técnicas Aplicadas</h2>
+        </div>
+
+        <div class="techniques-grid">
+            <div class="technique-card">
+                <div class="technique-icon">✂️</div>
+                <h4>Corte</h4>
+                <p>Creación de la geometría principal de la carcasa con precisión milimétrica.</p>
+            </div>
+
+            <div class="technique-card">
+                <div class="technique-icon">🖊️</div>
+                <h4>Grabado</h4>
+                <p>Aplicado para la identificación y el logo del proyecto POSTUREVIDE.</p>
+            </div>
+
+            <div class="technique-card">
+                <div class="technique-icon">📍</div>
+                <h4>Marcado</h4>
+                <p>Usado para señalización de puertos y componentes electrónicos.</p>
+            </div>
+        </div>
+
+        <div class="design-highlight">
+            <h3>Diseño de Encastres</h3>
+            <p>
+                La técnica Lengüeta y Ranura fue clave. Se aplicó una compensación de 0.15mm (Kerf) en el diseño CAD para asegurar una unión por fricción firme y duradera.
+            </p>
+            <p>
+                Esta precisión permite que las piezas se ensamblen sin necesidad de adhesivos, creando una estructura sólida y modular que facilita el mantenimiento y las reparaciones futuras.
+            </p>
+        </div>
+    </div>
+
+    <!-- Section 3: Diseño -->
+    <div class="content-section" id="diseno">
+        <div class="section-header">
+            <h2>2. Diseño en Onshape</h2>
+            <p>Documentación detallada del proceso de diseño digital, las decisiones tomadas y cómo las tres técnicas láser se integraron en cada pieza del corrector.</p>
+        </div>
+
+        <div class="process-steps">
+            <div class="step-item">
+                <div class="step-header">
+                    <div class="step-number">1</div>
+                    <h4>Capturas del Proceso CAD</h4>
+                </div>
+                <div class="image-placeholder" style="height: 300px; margin: 20px 0;">🖥️</div>
+                <p>
+                    Modelado 3D de la carcasa para un ajuste ergonómico y la distribución interna de los componentes. El diseño considera la comodidad del usuario y la protección de la electrónica.
+                </p>
+            </div>
+
+            <div class="step-item">
+                <div class="step-header">
+                    <div class="step-number">2</div>
+                    <h4>Decisiones de Diseño</h4>
+                </div>
+                <p>
+                    La elección de cartón se definió para conseguir un dispositivo discreto y funcional, asegurando la precisión de los encastres. Este material permite:
+                </p>
+                <ul style="margin-left: 40px; margin-top: 15px;">
+                    <li>Bajo costo de producción</li>
+                    <li>Facilidad de corte láser</li>
+                    <li>Peso reducido para mayor comodidad</li>
+                    <li>Sostenibilidad ambiental</li>
+                </ul>
+            </div>
+
+            <div class="step-item">
+                <div class="step-header">
+                    <div class="step-number">3</div>
+                    <h4>Aplicación de Técnicas Láser</h4>
+                </div>
+                <div class="image-placeholder" style="height: 250px; margin: 20px 0;">🎯</div>
+                <p>
+                    Cómo el corte, grabado y marcado se planificaron en el software para cada elemento del diseño. La integración de las tres técnicas permite optimizar el tiempo de fabricación y garantizar resultados profesionales.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 4: Fabricación -->
+    <div class="content-section" id="fabricacion">
+        <div class="section-header">
+            <h2>3. Proceso de Fabricación</h2>
+            <p>Un recorrido visual por la preparación del material, el proceso de corte y grabado en la máquina láser y el ensamblaje de las piezas.</p>
+        </div>
+
+        <div class="process-steps">
+            <div class="step-item">
+                <div class="step-header">
+                    <div class="step-number">1</div>
+                    <h4>Preparación y Parámetros</h4>
+                </div>
+                <p>
+                    Configuración de los archivos y la máquina láser para realizar el corte. Se ajustaron parámetros como potencia del láser, velocidad de corte y número de pasadas según el material utilizado.
+                </p>
+            </div>
+
+            <div class="step-item">
+                <div class="step-header">
+                    <div class="step-number">2</div>
+                    <h4>Proceso de Corte Láser</h4>
+                </div>
+                <div class="image-placeholder" style="height: 300px; margin: 20px 0;">🎬</div>
+                <p>
+                    Imágenes del material siendo procesado, destacando la precisión del rayo láser. El proceso es automatizado y controlado por computadora para garantizar resultados consistentes.
+                </p>
+            </div>
+
+            <div class="step-item">
+                <div class="step-header">
+                    <div class="step-number">3</div>
+                    <h4>Ensamblaje del Prototipo</h4>
+                </div>
+                <div class="image-placeholder" style="height: 250px; margin: 20px 0;">🔧</div>
+                <p>
+                    Las piezas cortadas se unieron, demostrando la efectividad de los encastres sin necesidad de adhesivos. El sistema de lengüeta y ranura permite un ensamblaje intuitivo y seguro.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 5: Reflexión -->
+    <div class="content-section" id="reflexion">
+        <div class="section-header">
+            <h2>4. Reflexión: Aprendizajes y Mejoras</h2>
+            <p>Un análisis crítico del proyecto, destacando los conocimientos adquiridos, las dificultades superadas y las oportunidades de mejora para futuras iteraciones del corrector de postura.</p>
+        </div>
+
+        <div class="reflection-grid">
+            <div class="reflection-card">
+                <h4><span class="reflection-icon">📚</span> Aprendizajes Clave</h4>
+                <p>
+                    Desde la optimización del diseño para corte láser hasta la integración funcional de la electrónica, cada paso brindó valiosas lecciones sobre fabricación digital.
+                </p>
+                <ul>
+                    <li>Dominio de técnicas de corte láser</li>
+                    <li>Diseño para fabricación (DFM)</li>
+                    <li>Precisión en encastres y tolerancias</li>
+                    <li>Integración de hardware y software</li>
+                </ul>
+            </div>
+
+            <div class="reflection-card">
+                <h4><span class="reflection-icon">⚠️</span> Dificultades Encontradas</h4>
+                <p>
+                    Gestión del espacio interno para su fabricación y la calibración precisa del sensor fueron los mayores desafíos, que se resolvieron con la ayuda de los profesores.
+                </p>
+                <ul>
+                    <li>Ajuste de tolerancias en encastres</li>
+                    <li>Distribución óptima de componentes</li>
+                    <li>Calibración de sensores</li>
+                    <li>Balance entre resistencia y peso</li>
+                </ul>
+            </div>
+
+            <div class="reflection-card">
+                <h4><span class="reflection-icon">🚀</span> Mejoras Futuras</h4>
+                <p>
+                    Incorporar conectividad Bluetooth para seguimiento en app, materiales más ligeros o un sistema de montaje modular para facilitar reparaciones.
+                </p>
+                <ul>
+                    <li>App móvil con estadísticas</li>
+                    <li>Materiales compuestos más ligeros</li>
+                    <li>Sistema de batería recargable</li>
+                    <li>Diseño modular para mantenimiento</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="innovation-box">
+            <h3>💡 Impacto e Innovación</h3>
+            <p>
+                POSTUREVIDE representa un ejemplo exitoso de fabricación digital aplicada a la salud preventiva. La combinación de tecnología de corte láser, diseño paramétrico y electrónica embebida crea un producto accesible y funcional.
+            </p>
+            <p>
+                Este proyecto demuestra cómo la fabricación digital democratiza la producción de dispositivos médicos, permitiendo a estudiantes y makers crear soluciones reales para problemas cotidianos con herramientas accesibles.
+            </p>
+            <p>
+                El enfoque en ensamblaje sin adhesivos no solo facilita la producción, sino que también promueve la sostenibilidad al permitir el desmontaje y reciclaje de componentes al final de su vida útil.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>Investigación e Innovación Tecnológica</strong></p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    // Hide all sections
+                    document.querySelectorAll('.content-section').forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    // Show target section
+                    target.classList.add('active');
+                    // Smooth scroll
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
